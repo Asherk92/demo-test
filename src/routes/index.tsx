@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -35,7 +35,10 @@ function HomePage() {
   });
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
+    <div className="relative flex min-h-screen flex-col items-center justify-center gap-4">
+      <Button className="absolute top-4 left-4 bg-blue-600 hover:bg-blue-700">
+        Eran
+      </Button>
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>
           Open Sidebar
@@ -53,6 +56,9 @@ function HomePage() {
       {data && (
         <p className="text-muted-foreground">API Status: {data.status}</p>
       )}
+      <Link to="/contact">
+        <Button variant="outline">Add Contact</Button>
+      </Link>
     </div>
   );
 }
